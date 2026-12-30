@@ -1130,7 +1130,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
 @keyframes fx14big { 0% { transform: scale(.2) rotate(-10deg); opacity: 0; } 30% { transform: scale(1.15) rotate(3deg); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
 
 /* pantallas del móvil: entrada suave al cambiar de pantalla y botones con rebote */
-.ph-card.in14 { animation: ph14in .38s cubic-bezier(.2,1.2,.4,1); }
+.ph-card.ph14-in { animation: ph14in .38s cubic-bezier(.2,1.2,.4,1); }
 @keyframes ph14in { from { transform: translateY(.8em) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
 .ng-card .btn, .ng-card .bl-opt, .pn14-z, .au13-b, .hl14-btns .btn { transition: transform .08s; }
 .ng-card .btn:active, .ng-card .bl-opt:active, .pn14-z:active, .au13-b:active, .hl14-btns .btn:active { transform: scale(.94); }
@@ -1258,6 +1258,98 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
 .sh14-btn[hidden], .sh14-alt[hidden] { display: none !important; }
 .in14-ph p { color: inherit; }
 #stage .tvc .in14-card p.in14-who, .in14-card p.in14-who { color: #0b1f4d !important; }
+</style>
+<style id="ng15-css">
+/* ===== v15: Corta verduras con cuchillo y ventana de normas ===== */
+.ch15-board { position: relative; height: 15em; margin: .4em 0; border-radius: 1em; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: repeating-linear-gradient(90deg, #e3bb7f 0 1.6em, #d9ae6e 1.6em 3.2em); box-shadow: inset 0 0 0 .3em #b98a4a, 0 .4em .9em rgba(0,0,0,.25); }
+.ch15-board .ch9-3d { position: absolute; inset: 0; height: auto; }
+.ch15-board .ch9-veg { font-size: 6em; }
+.ch15-guide { position: absolute; top: 4%; bottom: 4%; width: 0; border-left: .32em dashed #ffd23f; transform: translateX(-50%); filter: drop-shadow(0 0 .35em rgba(255,210,63,.9)); pointer-events: none; z-index: 2; transition: left .18s ease-out; }
+.ch15-guide b { position: absolute; top: -.1em; left: -.2em; transform: translateX(-50%); font-size: 1.3em; color: #ffd23f; text-shadow: 0 .08em 0 #8a5a00; animation: ch15arr .6s ease-in-out infinite alternate; }
+.ch15-guide.nw { animation: ch15nw .35s ease-out; }
+@keyframes ch15arr { to { transform: translate(-50%, .35em); } }
+@keyframes ch15nw { 0% { opacity: 0; transform: translateX(-50%) scaleY(.3); } 100% { opacity: 1; transform: translateX(-50%); } }
+.ch15-knife { position: absolute; left: 50%; top: 50%; font-size: 3.2em; transform: translate(-30%, -80%) rotate(-100deg); pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 3; filter: drop-shadow(0 .1em .1em rgba(0,0,0,.4)); }
+.ch15-knife.on { opacity: 1; }
+.ch15-slash { position: absolute; top: 2%; bottom: 2%; width: .45em; margin-left: -.22em; border-radius: 1em; background: linear-gradient(#fff0, #fff 30%, #fff 70%, #fff0); box-shadow: 0 0 1em #fff; pointer-events: none; z-index: 2; animation: ch15slash .45s ease-out forwards; }
+@keyframes ch15slash { 0% { transform: scaleY(.1); opacity: 1; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1) scaleX(3); opacity: 0; } }
+.ch15-msg { position: absolute; left: 0; right: 0; top: 8%; text-align: center; font: 900 1.7em 'Nunito', system-ui, sans-serif; color: #fff; opacity: 0; pointer-events: none; z-index: 4; text-shadow: 0 .08em 0 rgba(0,0,0,.35); }
+.ch15-msg.on { animation: ch15msg .7s ease-out; }
+.ch15-msg.ok { color: #4ade80; } .ch15-msg.bad { color: #ff8a7a; }
+@keyframes ch15msg { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: 1; transform: scale(1.15); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-.4em); } }
+.ch15-tip { text-align: center; font-weight: 800; }
+/* ventana de probabilidades y normas */
+.mw-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.mw-quick button { border: 0; border-radius: 14px; padding: 9px 14px; font: 800 15px 'Nunito', system-ui, sans-serif; background: rgba(255,255,255,.92); color: #0d47c9; cursor: pointer; }
+.mw-quick button:active { transform: scale(.95); }
+.mw-sub { margin: 14px 0 6px; font: 900 18px 'Nunito', system-ui, sans-serif; color: #ffd23f; }
+#mw-pop.mw-pop { z-index: 2147483450; }
+.mw-sub { padding-left: 4px; }
+</style>
+<style id="ng16-css">
+/* ===== v16: Memoria de parejas, Carrera de caracoles y Pesca ===== */
+.pa16-grid { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: .4em; margin: .4em 0; perspective: 40em; }
+.pa16-c { position: relative; aspect-ratio: 1 / 1.15; border: 0; padding: 0; background: none; touch-action: manipulation; transform-style: preserve-3d; transition: transform .28s; }
+.pa16-c i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: .7em; backface-visibility: hidden; -webkit-backface-visibility: hidden; font-style: normal; }
+.pa16-b { background: linear-gradient(145deg, #ff8a1e, #d9590b); color: #fff; font: 900 1.8em 'Nunito', system-ui, sans-serif; box-shadow: inset 0 0 0 .15em rgba(255,255,255,.5), 0 .25em .5em rgba(0,0,0,.25); }
+.pa16-f { background: #fffdf3; transform: rotateY(180deg); box-shadow: 0 .25em .5em rgba(0,0,0,.25); }
+.pa16-f .ico { font-size: 2.1em; }
+.pa16-c.up { transform: rotateY(180deg); }
+.pa16-c.got .pa16-f { background: #c8f7d9; box-shadow: 0 0 0 .18em #4ade80; }
+.pa16-c.pop { animation: pa16pop .4s; }
+@keyframes pa16pop { 50% { transform: rotateY(180deg) scale(1.15); } }
+/* caracoles */
+.sn16-track { position: relative; height: 4em; margin: .6em 0 .2em; border-radius: 1em; background: linear-gradient(#7ccf5a, #5aa83f); box-shadow: inset 0 -.3em 0 rgba(0,0,0,.12); }
+.sn16-me { position: absolute; top: 50%; transform: translateY(-50%) scaleX(-1); font-size: 2.4em; transition: left .15s ease-out; }
+.sn16-me .ico { font-size: 1em; }
+.sn16-me.slip { animation: sn16slip .7s; }
+@keyframes sn16slip { 0%,100% { transform: translateY(-50%) scaleX(-1) rotate(0); } 25% { transform: translateY(-50%) scaleX(-1) rotate(-35deg); } 60% { transform: translateY(-50%) scaleX(-1) rotate(25deg); } }
+.sn16-flag { position: absolute; right: .3em; top: 50%; transform: translateY(-50%); font-size: 1.8em; font-style: normal; }
+.sn16-st { text-align: center; font-weight: 800; min-height: 1.3em; }
+.sn16-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; margin-top: .5em; }
+.sn16-b { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em; height: 8.5em; border: 0; border-radius: 1.4em; color: #fff; font-size: 1.6em; font-weight: 900;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.sn16-b b { font-size: .45em; letter-spacing: .06em; }
+.sn16-b.l { background: linear-gradient(180deg, #60a5fa, #1d4ed8); box-shadow: 0 .3em 0 #1e3a8a; }
+.sn16-b.r { background: linear-gradient(180deg, #fb923c, #c2410c); box-shadow: 0 .3em 0 #7c2d12; }
+.sn16-b.hit { animation: sn16hit .12s; }
+@keyframes sn16hit { 50% { transform: translateY(.25em); box-shadow: none; } }
+.sn16-tv { background: linear-gradient(#7ccf5a, #4e9a35); }
+.sn16-slime { position: absolute; left: 0; top: 50%; height: .5em; margin-top: -.1em; border-radius: 1em; background: rgba(200,240,255,.55); transition: width .35s ease-out; }
+.sn16-run { animation: none; }
+.sn16-shell { position: absolute; left: -.55em; bottom: -.35em; width: 1em; height: 1em; line-height: 1; font-style: normal; font-size: 2.1em; transform: scaleX(-1); z-index: -1; }
+.sn16-shell .ico, .sn16-oops .ico { font-size: 1em; display: inline-block; width: 1em; height: 1em; }
+.sn16-run { z-index: 1; }
+.sn16-run.slip { animation: sn16tv .7s; }
+@keyframes sn16tv { 25% { transform: rotate(-25deg); } 60% { transform: rotate(20deg); } }
+.sn16-oops { position: absolute; top: -1.2em; left: 50%; transform: translateX(-50%); font-size: 1.3em; }
+/* pesca */
+.fi16-pond { position: relative; height: 13em; margin: .4em 0; border-radius: 1.2em; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, #4fc3f7, #0277bd 75%); box-shadow: inset 0 0 0 .25em rgba(255,255,255,.3); }
+.fi16-line { position: absolute; left: 50%; top: 0; height: 45%; width: 2px; background: rgba(255,255,255,.75); }
+.fi16-bob, .fi16-bob.big { position: absolute; left: 50%; top: 45%; width: 2.2em; height: 2.2em; margin: -1.1em 0 0 -1.1em; border-radius: 50%; background: linear-gradient(#ef4444 50%, #fff 50%); box-shadow: 0 0 0 .15em #fff, 0 .4em .6em rgba(0,0,0,.25); animation: fi16bob 1.6s ease-in-out infinite alternate; }
+@keyframes fi16bob { from { transform: translateY(-.15em) rotate(-6deg); } to { transform: translateY(.15em) rotate(6deg); } }
+.fi16.bite .fi16-bob { animation: fi16sink .25s ease-in-out infinite alternate; }
+@keyframes fi16sink { from { transform: translateY(.9em) scale(.85); } to { transform: translateY(1.3em) scale(.75); } }
+.fi16.bite .fi16-pond { box-shadow: inset 0 0 0 .3em #ffd23f, 0 0 1.4em rgba(255,210,63,.7); }
+.fi16-pop { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; color: #fff; opacity: 0; pointer-events: none; }
+.fi16-pop .ico { font-size: 3.4em; }
+.fi16-pop small { font: 900 1.2em 'Nunito', system-ui, sans-serif; text-shadow: 0 .08em 0 rgba(0,0,0,.35); }
+.fi16-pop.on { animation: fi16pop 1.1s ease-out; }
+@keyframes fi16pop { 0% { opacity: 0; transform: translate(-50%, 3em) scale(.4) rotate(-20deg); } 30% { opacity: 1; transform: translate(-50%, -.4em) scale(1.15) rotate(10deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -1.2em); } }
+.fi16-msg { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font: 900 1.4em 'Nunito', system-ui, sans-serif; color: #fff; opacity: 0; text-shadow: 0 .08em 0 rgba(0,0,0,.35); }
+.fi16-msg.on { opacity: 1; } .fi16-msg.bad { color: #ffd0c8; }
+.fi16-n { text-align: center; }
+.fi16-btn { width: 8em; height: 8em; margin-top: .3em; background: radial-gradient(circle at 35% 30%, #9ee6ff, #0288d1 60%, #01579b); box-shadow: 0 .45em 0 #013a6b, 0 .8em 1.4em rgba(0,0,0,.25); }
+.fi16-lake { position: relative; height: 12em; width: min(100%, 50em); margin: .5em auto; border-radius: 1.4em; background: radial-gradient(ellipse at 50% 70%, #4fc3f7, #0277bd 75%); overflow: hidden; }
+.fi16-bob.big { width: 3.6em; height: 3.6em; margin: -1.8em 0 0 -1.8em; top: 50%; }
+.fi16-splash { position: absolute; left: 50%; top: 50%; width: 9em; height: 9em; margin: -4.5em 0 0 -4.5em; border-radius: 50%; border: .4em solid rgba(255,255,255,.85); opacity: 0; animation-name: fi16spl; animation-timing-function: ease-out; }
+@keyframes fi16spl { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.3); } }
+.fi16-tv { display: flex; flex-direction: column; gap: .4em; width: min(100%, 50em); margin: .4em auto; }
+.fi16-row { display: flex; align-items: center; gap: .6em; padding: .4em .9em; border-radius: 1.4em; background: rgba(255,255,255,.14); box-shadow: inset .3em 0 0 var(--pc); font-size: 1.15em; }
+.fi16-row .ng-av { width: 2.2em; height: 2.2em; }
+.fi16-got { flex: 1; } .fi16-got .ico { font-size: 1.3em; }
+.fi16-row em { font-style: normal; font-weight: 900; color: #ffd23f; }
 </style>
 </head>
 <body class="dev-on">
@@ -1630,7 +1722,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       chance: 0.6,           // probabilidad de que una casilla de reto dé un minijuego en vez de una pregunta
       reward: 2,             // casillas que avanza quien gana
       perfect: 1,            // casilla extra por un cronómetro casi perfecto
-      weights: { clock: 18, moon: 18, relay: 14, sync: 14, describe: 14, chain: 10, drawPair: 8, blur: 30, bomb: 12, buddy: 10, sneak: 10, simon: 12, moles: 14, count: 12, gifts: 12, faces: 12, stopw: 10, fruit: 14, chop: 12, knit: 12, tune: 10, flip: 12, map: 12, bluff: 12, pop: 12, auct: 10, tower: 12, words: 10, pen: 12, price: 10, odd: 12, shake: 10, hilo: 12 }
+      weights: { clock: 10, moon: 10, relay: 10, sync: 10, describe: 10, chain: 10, drawPair: 10, blur: 10, bomb: 10, buddy: 10, sneak: 10, simon: 10, moles: 10, count: 10, gifts: 10, faces: 10, stopw: 10, fruit: 10, chop: 10, knit: 10, tune: 10, flip: 10, map: 10, bluff: 10, pop: 10, auct: 10, tower: 10, words: 10, pen: 10, price: 10, odd: 10, shake: 10, hilo: 10, pairs: 10, snail: 10, fish: 10 }
     },
     boardSize: 121,
     goalDistance: 120,       // meta en la cima de la isla (casilla 120; antes hay que pasar la puerta del 6)
@@ -2990,7 +3082,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     }
     function pickClassicKind() {
       const keys = Object.keys(CW).filter(k => CW[k] > 0);
-      return cqOnly() || !keys.length ? 'choice' : weightedPick(keys, k => CW[k]);
+      return cqOnly() ? 'choice' : !keys.length ? null : weightedPick(keys, k => CW[k]);
     }
     const TOTEM_TO = {}; Data.TOTEMS.forEach(p => { TOTEM_TO[p[0]] = p[1]; TOTEM_TO[p[1]] = p[0]; });
     /* Casillas especiales: se activan siempre que una ficha acaba en ellas (con el dado, por un reto, un duelo o un minijuego).
@@ -3075,7 +3167,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       order.forEach(p => { const t = tileOf(p); if (t.type !== 'start' && !sp[p.id]) (byTile[t.index] = byTile[t.index] || []).push(p); });
       Object.keys(byTile).forEach(k => {
         const g = byTile[k];
-        while (g.length >= 2) {
+        while (g.length >= 2 && S.rules15.duels && duelKinds15().length) {
           const a = g.shift(), b = g.shift(), key = duelKey(a.id, b.id);
           if (state.lastDuel && state.lastDuel.key === key && state.round - state.lastDuel.round < 2) continue;   // no repetir el mismo duelo seguido
           state.lastDuel = { key, round: state.round };
@@ -3087,9 +3179,9 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
         const t = tileOf(p);
         if (t.type === 'start') return;
         if (t.type === 'event') { if (!eventDone) { eventDone = true; seq.push({ k: 'event', id: p.id, d: p.dist }); } return; }
-        if (!cqOnly() && rnd() < S.mini.chance) { minis.push(p.id); return; }
-        if (!cqOnly() && rnd() < 0.15) { seq.push({ k: 'mini', id: p.id, kind: 'blur', d: p.dist }); return; }   // Foto borrosa también en casillas de reto
+        if (rnd() < miniChance15()) { minis.push(p.id); return; }
         const kind = pickClassicKind();
+        if (!kind) { minis.push(p.id); return; }
         if (QUESTION_KINDS.includes(kind)) qs.push({ id: p.id, kind, d: p.dist });
         else seq.push({ k: 'ch', id: p.id, kind, d: p.dist });
       });
@@ -3115,15 +3207,17 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     }
     function landMark(pid) { const p = P(pid); if (p) { const t = tileOf(p); state.landed = { seq: nextSeq(), playerId: pid, index: t.index, type: t.type }; } }
     function runItem(it) {
+      it = recheck15(it); if (!it) return false;
       if (it.k === 'rush') { const list = it.list.filter(x => P(x.id)); if (!list.length) return false; if (list.length === 1) { state.turn.playerId = list[0].id; landMark(list[0].id); startChallenge(list[0].id, { origin: 'tile', kind: list[0].kind }); return true; } startRush(list); return true; }
       if (it.k === 'gmini') { const ids = it.ids.filter(id => P(id)); if (!ids.length) return false; state.turn.playerId = ids[0];
-        if (ids.length >= 2 && startMini(ids[0], 'tile', ids.length >= 3 && rnd() < 0.5 ? 'moon' : 'clock', ids)) return true;
-        landMark(ids[0]); startChallenge(ids[0], { origin: 'tile', kind: 'choice' }); return true; }
+        if (ids.length >= 2 && startMini(ids[0], 'tile', null, ids)) return true;
+        landMark(ids[0]); fallback15(ids[0]); return true; }
       if (it.k === 'duel') { const a = P(it.a), b = P(it.b); if (!a || !b) return false; state.turn.playerId = a.id; landMark(a.id); startDuel(a, b); return true; }
       const p = P(it.id); if (!p) return false;
       state.turn.playerId = p.id; landMark(p.id);
+      if (it.k === 'x15') { fallback15(p.id); return true; }
       if (it.k === 'ch') { startChallenge(p.id, { origin: 'tile', kind: it.kind }); return true; }
-      if (it.k === 'mini') { if (!startMini(p.id, 'tile', it.kind)) startChallenge(p.id, { origin: 'tile', kind: 'choice' }); return true; }
+      if (it.k === 'mini') { if (!startMini(p.id, 'tile', it.kind)) fallback15(p.id); return true; }
       if (it.k === 'event') { tileEvent(p); return true; }
       return false;
     }
@@ -3404,7 +3498,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     }
     function startDuel(p, r) {
       const stake = S.duel.stake, t0 = now(), kids = jgMode === 'kids';
-      const kind = rnd() < 0.5 ? 'clock' : 'quiz';
+      const kind = pick(duelKinds15().length ? duelKinds15() : ['clock']);
       const H0 = state.duels[duelKey(p.id, r.id)] || { n: 0 };
       announce({ kind: 'collective', icon: '⚔️', title: H0.n ? '¡Revancha!' : '¡Duelo!', text: p.name + ' y ' + r.name + ' caen en la misma casilla. ' + (kind === 'clock' ? 'Cronómetro a ciegas' : 'Pregunta rápida') + ': el que gane avanza ' + stake + ' y el otro retrocede ' + stake + '.' });
       log('⚔️ ' + p.name + ' y ' + r.name + ' coinciden en la casilla: ¡' + (H0.n ? 'revancha' : 'duelo') + ' de ' + (kind === 'clock' ? 'cronómetro' : 'pregunta') + '!', { kind: 'event' });
@@ -3487,7 +3581,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
 
     function startChallenge(pid, o) {
       o = o || {};
-      if (!o.kind && !o.avalanche && (o.origin || 'tile') === 'tile' && !cqOnly() && rnd() < S.mini.chance && startMini(pid, o.origin || 'tile')) return;
+      if (!o.kind && !o.avalanche && (o.origin || 'tile') === 'tile' && rnd() < miniChance15() && startMini(pid, o.origin || 'tile')) return;
       const p = P(pid);
       const cwKeys = Object.keys(CW).filter(k => CW[k] > 0);
       const pickedKind = o.kind || (cqOnly() || !cwKeys.length ? 'choice' : weightedPick(cwKeys, k => CW[k]));
@@ -3678,7 +3772,8 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       gifts: 'Regalos con trampa', faces: 'Rompecabezas de caras', stopw: 'Cronómetro de parada', fruit: 'Recolector de frutas',
       chop: 'Corta verduras', knit: 'Tejer bufanda', tune: 'Sintonía', flip: 'Libreta de caras', map: 'Mapa de capitales',
       bluff: 'Farol', pop: 'Globos de colores', auct: 'Subasta a ciegas', tower: 'Torre de cubos', words: 'Sopa de letras',
-      pen: 'Penaltis', price: 'El precio justo', odd: 'Encuentra al intruso', shake: 'Agita el móvil', hilo: '¿Más o menos?' };
+      pen: 'Penaltis', price: 'El precio justo', odd: 'Encuentra al intruso', shake: 'Agita el móvil', hilo: '¿Más o menos?',
+      pairs: 'Memoria de parejas', snail: 'Carrera de caracoles', fish: 'Pesca' };
     /* Foto borrosa: [artículo de Wikipedia (inglés) del que sale la foto, nombre, emoji de reserva si no carga la foto] */
     const BLUR_ITEMS = [
       ['Banana', 'Plátano', '🍌'], ['Pineapple', 'Piña', '🍍'], ['Bicycle', 'Bicicleta', '🚲'], ['Umbrella', 'Paraguas', '☂️'], ['Teapot', 'Tetera', '🫖'],
@@ -4128,7 +4223,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       close(pd, R, name) { return { icon: '🎯', win: [], gain: {}, title: 'Minijuego elegido', text: '', ms: 1500, rows: [] }; }
     };
     function pick8Try(pid, origin, kinds, W) {
-      if (pick8Off || (origin !== 'tile' && origin !== 'devpick') || state.players.length < 2 || kinds.length < 2) return false;
+      if (pick8Off || (!S.rules15.picker && origin !== 'devpick') || (origin !== 'tile' && origin !== 'devpick') || state.players.length < 2 || kinds.length < 2) return false;
       const ds = state.players.map(p => p.dist), lo = Math.min(...ds), hi = Math.max(...ds);
       if (origin !== 'devpick' && hi - lo < (S.mini.pickGap || 10)) return false;
       const last = state.players.find(p => p.dist === lo); if (!last) return false;
@@ -4174,7 +4269,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     /* ---------- CORTA VERDURAS: toques sin parar; el primero que la corta entera gana ---------- */
     const VEG9 = ['🥕', '🥒', '🍆', '🥦', '🌽', '🥔', '🧅', '🍅'];
     NG.chop = { icon: '🔪', min: 1,
-      start(pd, kids) { pd.gid9 = now(); pd.goal9 = kids ? 25 : 35; pd.veg = pick(VEG9); pd.prog = {}; pd.fin = {}; pd.phase = 'ready'; pd.total = 2500; },
+      start(pd, kids) { pd.gid9 = now(); pd.goal9 = kids ? 10 : 14; pd.kidsC = !!kids; pd.veg = pick(VEG9); pd.prog = {}; pd.fin = {}; pd.phase = 'ready'; pd.total = 2500; },
       deadline(pd) { if (pd.phase === 'ready') return ngPhase(pd, 'play', 20000); return miniClose(pd); },
       act(pd, actor, a, op) {
         if (pd.phase !== 'play') return op === 'prog' ? undefined : err('¡Espera a la señal!');
@@ -4805,7 +4900,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     /* ---------- presentación de cada minijuego (título, cómo se juega y 3, 2, 1… ¡YA!) ---------- */
     const INTRO14 = 6200;
     function intro14(pd, kind) {
-      if (!NG[kind] || kind === 'pick') return;
+      if (!NG[kind] || kind === 'pick' || !S.rules15.intro) return;
       const W = S.mini.weights, all = Object.keys(W).filter(k => k !== kind && W[k] > 0 && NG[k] && k !== 'pick');
       pd.introOf = { phase: pd.phase, total: pd.total };
       const sh = shuffle(all); pd.roul = sh.slice(0, 9).concat([kind], sh.slice(9, 12));
@@ -4815,7 +4910,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
 
     /* ---------- recta final: cuando alguien pasa del 70 % del recorrido, los minijuegos valen el doble ---------- */
     function final14() {
-      if (state.final14 || state.phase !== 'playing' || !state.players.length) return;
+      if (!S.rules15.final || state.final14 || state.phase !== 'playing' || !state.players.length) return;
       const lead = Math.max(...state.players.map(p => p.dist));
       if (lead < S.goalDistance * 0.7) return;
       state.final14 = true;
@@ -4823,11 +4918,123 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       log('🔥 ¡Recta final! Los minijuegos dan el doble de casillas.', { kind: 'event' });
     }
 
+
+    /* ================= v15: normas en directo (lo que está a 0 no sale nunca) ================= */
+    S.rules15 = Object.assign({ duels: true, group: true, picker: true, final: true, intro: true }, S.rules15 || {});
+    const miniOn15 = () => Object.keys(S.mini.weights).some(k => k !== 'pick' && S.mini.weights[k] > 0);
+    const classicOn15 = () => Object.keys(CW).some(k => CW[k] > 0);
+    const qOn15 = () => QUESTION_KINDS.some(k => CW[k] > 0);
+    function miniChance15() {                       // de cada casilla de reto, probabilidad de minijuego
+      if (cqOnly()) return 0;
+      if (!miniOn15()) return 0;
+      if (!classicOn15()) return 1;                 // sin retos clásicos: siempre minijuego
+      return S.mini.chance;
+    }
+    function duelKinds15() { const o = []; if (miniChance15() > 0 && (S.mini.weights.clock || 0) > 0) o.push('clock'); if (qOn15()) o.push('quiz'); return o; }
+    function fallback15(pid) {                      // si algo no puede empezar: otro minijuego o un reto permitido
+      const k = pickClassicKind(), mc = miniChance15();
+      if (mc > 0 && (!k || rnd() < mc) && startMini(pid, 'tile')) return;
+      if (k) return startChallenge(pid, { origin: 'tile', kind: k });
+      if (mc > 0 && startMini(pid, 'tile')) return;
+      startChallenge(pid, { origin: 'tile', kind: 'choice' });
+    }
+    /* lo que ya estaba planeado en la ronda se revisa justo antes de lanzarlo: si lo has quitado, sale otra cosa permitida */
+    function recheck15(it) {
+      if (!it || cqOnly()) return it;
+      const split = ids => { const conv = ids.map(id => ({ k: 'x15', id })); state.queue = conv.slice(1).concat(state.queue || []); return conv[0]; };
+      if (it.k === 'ch' && !(CW[it.kind] > 0)) { const k2 = pickClassicKind(); return k2 ? Object.assign({}, it, { kind: k2 }) : { k: 'x15', id: it.id }; }
+      if (it.k === 'mini' && (miniChance15() === 0 || (it.kind && !(S.mini.weights[it.kind] > 0)))) return { k: 'x15', id: it.id };
+      if (it.k === 'rush' && !qOn15()) return split(it.list.map(x => x.id));
+      if (it.k === 'gmini' && miniChance15() === 0) return split(it.ids);
+      if (it.k === 'duel' && (!S.rules15.duels || !duelKinds15().length)) return split([it.a, it.b]);
+      return it;
+    }
+
+
+    /* ================= v16: Memoria de parejas, Carrera de caracoles y Pesca ================= */
+    function race16(pd, R, name, icon, what, fmtProg) {       // cierre común de las carreras (gana el primero en llegar)
+      const { done, win, gain } = rank9(pd, R);
+      return { icon, win, gain, title: done.length ? '¡' + name(done[0]) + ' ' + what + '!' : 'Nadie llegó al final', text: win.length ? gainTxt9(win, gain, name) : 'Nadie avanza', ms: 6500,
+        rows: pd.ids.slice().sort((a, b) => fin9(pd, a) - fin9(pd, b) || (pd.prog[b] || 0) - (pd.prog[a] || 0))
+          .map(id => ({ id, win: win.includes(id), txt: pd.fin[id] != null ? '✔ ' + seg8(pd.fin[id]) : fmtProg(pd.prog[id] || 0) })) };
+    }
+    function raceAct16(pd, actor, a, op, goal, rate, minMs) {
+      if (pd.phase !== 'play') return op === 'prog' ? undefined : err('¡Espera a la señal!');
+      if (pd.fin[actor] != null) return op === 'prog' ? undefined : err('Ya has terminado.');
+      const el = now() - pd.startedAt, cap = Math.floor(el / 1000 * rate) + 6;
+      if (op === 'prog') { const n = Math.max(0, Math.min(goal - 1, cap, Number(a.n) | 0)); if (n > (pd.prog[actor] || 0)) { pd.prog[actor] = n; pd.seq++; } return; }
+      if (op !== 'done') return err('Acción no válida.');
+      if (cap < goal) return err('¡Demasiado rápido!');
+      const ms = Math.round(Number(a.ms));
+      pd.fin[actor] = Number.isFinite(ms) && ms >= minMs && ms <= el + 300 ? ms : el;
+      pd.prog[actor] = goal; pd.res[actor] = { at: pd.fin[actor] }; pd.seq++;
+      if (ngAll(pd)) miniClose(pd);
+    }
+
+    /* ---------- MEMORIA DE PAREJAS: el mismo tablero para todos; el primero que encuentra todas las parejas gana ---------- */
+    const PAIR16 = ['🐶', '🐱', '🦊', '🐸', '🐵', '🐼', '🦁', '🐷', '🐙', '🦄', '🍎', '🍌', '🍓', '🍕', '⚽', '🚀', '🎈', '⭐'];
+    NG.pairs = { icon: '🃏', min: 1,
+      start(pd, kids) {
+        const n = kids ? 6 : 8, e = shuffle(PAIR16.slice()).slice(0, n);
+        pd.gid9 = now(); pd.np = n; pd.cards = shuffle(e.concat(e)); pd.cols = 4; pd.prog = {}; pd.fin = {}; pd.phase = 'ready'; pd.total = 2000;
+      },
+      deadline(pd) { if (pd.phase === 'ready') return ngPhase(pd, 'play', pd.np === 6 ? 40000 : 45000); return miniClose(pd); },
+      act(pd, actor, a, op) { return raceAct16(pd, actor, a, op, pd.np, 1.2, pd.np * 900); },
+      close(pd, R, name) { return race16(pd, R, name, '🃏', 'encuentra todas las parejas antes que nadie', n => n + ' de ' + pd.np + ' parejas'); }
+    };
+
+    /* ---------- CARRERA DE CARACOLES: tocar izquierda y derecha alternando; si repites, el caracol resbala ---------- */
+    NG.snail = { icon: '🐌', min: 1,
+      start(pd, kids) { pd.gid9 = now(); pd.goal16 = kids ? 40 : 50; pd.prog = {}; pd.fin = {}; pd.slip = {}; pd.phase = 'ready'; pd.total = 2000; },
+      deadline(pd) { if (pd.phase === 'ready') return ngPhase(pd, 'play', 20000); return miniClose(pd); },
+      act(pd, actor, a, op) {
+        if (op === 'slip') { if (pd.phase === 'play') { pd.slip[actor] = now() + 700; pd.seq++; } return; }
+        return raceAct16(pd, actor, a, op, pd.goal16, 9, pd.goal16 * 100);
+      },
+      close(pd, R, name) { return race16(pd, R, name, '🐌', 'cruza la meta con su caracol', n => Math.round(n / pd.goal16 * 100) + ' %'); }
+    };
+
+    /* ---------- PESCA: el corcho se hunde de repente; hay que tirar justo en ese momento ---------- */
+    const FISH16 = [['🐟', 1], ['🐟', 1], ['🐠', 2], ['🐠', 2], ['🐡', 3], ['🦑', 4], ['🦈', 6], ['👢', 0]];
+    NG.fish = { icon: '🎣', min: 1,
+      start(pd, kids) {
+        pd.gid9 = now(); pd.kidsF16 = !!kids; pd.kg = {}; pd.catch = {}; pd.phase = 'ready'; pd.total = 2000;
+        // mismo calendario de picadas para todos (justo): en qué momentos se hunde el corcho y qué pez es
+        const bites = []; let t = 1800;
+        while (t < 21000) { bites.push({ t, w: kids ? 1100 : 750, f: rint(0, FISH16.length - 1) }); t += rint(kids ? 2200 : 1700, kids ? 3600 : 3200); }
+        pd.bites = bites;
+      },
+      deadline(pd) { if (pd.phase === 'ready') return ngPhase(pd, 'play', 22000); return miniClose(pd); },
+      act(pd, actor, a, op) {
+        if (pd.phase !== 'play') return err('¡Espera a la señal!');
+        if (op !== 'pull') return err('Acción no válida.');
+        const i = Number(a.i), b = pd.bites[i], el = now() - pd.startedAt;
+        if (!b) return err('No había pez.');
+        const C = pd.catch[actor] || (pd.catch[actor] = []);
+        if (C.includes(i)) return;
+        if (el < b.t - 400 || el > b.t + b.w + 1500) return;      // margen por el retraso de la red
+        C.push(i); pd.kg[actor] = (pd.kg[actor] || 0) + FISH16[b.f][1]; pd.res[actor] = { n: C.length }; pd.seq++;
+      },
+      close(pd, R, name) {
+        const g = id => pd.kg[id] || 0, L = pd.ids.slice().sort((a, b) => g(b) - g(a)), win = [], gain = {};
+        if (g(L[0]) > 0) {
+          L.filter(id => g(id) === g(L[0])).forEach(id => { win.push(id); gain[id] = R; });
+          const sec = L.find(id => g(id) > 0 && g(id) < g(L[0]));
+          if (sec && win.length === 1 && pd.ids.length >= 3) { win.push(sec); gain[sec] = 1; }
+        }
+        const top = win.filter(id => gain[id] === R);
+        return { icon: '🎣', win, gain, big: g(L[0]) ? g(L[0]) + ' kg' : '',
+          title: top.length ? '¡' + top.map(name).join(' y ') + (top.length > 1 ? ' pescan' : ' pesca') + ' más que nadie!' : 'No ha picado nada',
+          text: win.length ? gainTxt9(win, gain, name) : 'Nadie avanza', ms: 6500,
+          rows: L.map(id => ({ id, win: win.includes(id), txt: g(id) + ' kg · ' + ((pd.catch[id] || []).length ? (pd.catch[id].length === 1 ? '1 captura' : pd.catch[id].length + ' capturas') : 'nada') })) };
+      }
+    };
+
     function startMini(pid, origin, forced, only) {
       const me = P(pid); if (!me || state.players.length < 2) return false;
       const W = S.mini.weights, humanOk = !me.bot && state.players.some(p => p.id !== pid && !p.bot);
       const nOk = k => !NG[k] || (only && only.length ? only.length : state.players.length) >= (NG[k].min || 1);
-      const kinds = Object.keys(W).filter(k => W[k] > 0 && (!MINI_HUMAN[k] || humanOk) && nOk(k));
+      const kinds = Object.keys(W).filter(k => W[k] > 0 && (!MINI_HUMAN[k] || humanOk) && nOk(k) && !(only && only.length > 2 && MINI_PAIR[k]));
       if (!forced && !(only && only.length) && pick8Try(pid, origin, kinds, W)) return true;
       const kind = forced && W[forced] != null && (W[forced] > 0 || origin === 'dev') && (!MINI_HUMAN[forced] || humanOk) ? forced : (kinds.length ? weightedPick(kinds, k => W[k]) : null);
       if (!kind || (forced && kind !== forced && origin !== 'dev') || !nOk(kind)) return false;
@@ -4835,7 +5042,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       let ids = only && only.length ? only.filter(id => P(id)) : state.players.map(p => p.id);
       if (MINI_PAIR[kind]) { const mate = miniPartner(pid, !!MINI_HUMAN[kind]); if (!mate) return false; ids = [pid, mate]; }
       if (kind === 'drawPair') { startChallenge(pid, { origin, kind: 'draw', pair: ids[1] }); return true; }
-      const pd = { type: 'mini', kind, origin, playerId: pid, ids, phase: 'play', startedAt: t0, res: {}, secret: {}, reward: S.mini.reward * (state.final14 ? 2 : 1), fin14: !!state.final14, seq: 0 };
+      const pd = { type: 'mini', kind, origin, playerId: pid, ids, phase: 'play', startedAt: t0, res: {}, secret: {}, reward: S.mini.reward * (state.final14 && S.rules15.final ? 2 : 1), fin14: !!(state.final14 && S.rules15.final), seq: 0 };
       if (NG[kind]) NG[kind].start(pd, kids);
       else if (kind === 'clock') {
         const tg = kids ? rint(5, 10) : rint(8, 18) + (rnd() < 0.4 ? 0.5 : 0);
@@ -5112,7 +5319,11 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     /* ------------------------------ casilla «Todos juegan» ------------------------------ */
     function tileEvent(p) {
       state.turn.step = 'resolving';
-      if (S.mini.chance > 0 && rnd() < 0.65 && startMini(p.id, 'tile', rnd() < 0.5 ? 'clock' : 'moon')) return;
+      const grp = S.rules15.group && qOn15(), mOk = miniChance15() > 0;
+      if (mOk && (!grp || rnd() < 0.65) && startMini(p.id, 'tile')) return;
+      if (grp) return startCollective('tile');
+      if (mOk && startMini(p.id, 'tile')) return;
+      if (pickClassicKind()) return startChallenge(p.id, { origin: 'tile', kind: pickClassicKind() });
       return startCollective('tile');
     }
 
@@ -5255,7 +5466,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
         notices: (AIP.notices[viewer] || []).slice() }; }
       s.themes = THEME_LIST;
       s.jgMode = jgMode;
-      s.miniCfg = { weights: Object.assign({}, S.mini.weights), chance: S.mini.chance };
+      s.miniCfg = { weights: Object.assign({}, S.mini.weights), chance: S.mini.chance, classic: Object.assign({}, CW), rules: Object.assign({}, S.rules15), reward: S.mini.reward };
       s.ai = { on: AIP.on, mode: jgMode, recap: AIP.recap, cfg: Object.assign({}, AIP.cfg), n: { choice: AIP.choice[jgMode].length, open: AIP.open[jgMode].length + AIP.riddle[jgMode].length, event: AIP.events[jgMode].length } };
       if (s.setup && !full) {       // VOTO SECRETO: nadie recibe los votos de los demás, solo quién ha votado y su propio voto
         const T = s.setup, voted = {};
@@ -5320,7 +5531,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       if (a && a.mini) Object.keys(S.mini.weights).forEach(k => { if (a.mini[k] != null) S.mini.weights[k] = num(a.mini[k], 100); });
       if (a && a.classic) Object.keys(CW).forEach(k => { if (a.classic[k] != null) CW[k] = num(a.classic[k], 100); });
       if (!Object.keys(S.mini.weights).some(k => S.mini.weights[k] > 0)) S.mini.chance = 0;          // sin minijuegos activos: todo retos clásicos
-      if (!Object.keys(CW).some(k => CW[k] > 0)) CW.choice = 1;                                        // nunca queda vacío
+
       return { ok: true };
     };
     const isHost = a => a === 'host' || a === 'dev';
@@ -5343,6 +5554,12 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       const W = S.mini.weights, w = (a && a.weights) || {};
       Object.keys(w).forEach(k => { if (Object.prototype.hasOwnProperty.call(W, k)) { const n = Math.round(Number(w[k])); if (Number.isFinite(n)) W[k] = Math.max(0, Math.min(40, n)); } });
       if (a && a.chance != null && Number.isFinite(Number(a.chance))) S.mini.chance = Math.max(0, Math.min(1, Number(a.chance)));
+      const c = (a && a.classic) || {};
+      Object.keys(c).forEach(k => { if (Object.prototype.hasOwnProperty.call(CW, k)) { const n = Math.round(Number(c[k])); if (Number.isFinite(n)) CW[k] = Math.max(0, Math.min(40, n)); } });
+      const r = (a && a.rules) || {};
+      Object.keys(S.rules15).forEach(k => { if (typeof r[k] === 'boolean') S.rules15[k] = r[k]; });
+      if (a && a.reward != null && Number.isFinite(Number(a.reward))) S.mini.reward = Math.max(1, Math.min(5, Math.round(Number(a.reward))));
+      return { ok: true };
     };
     H.setBots = (actor, a) => {
       if (!isHost(actor)) return err('Solo la pantalla principal elige los bots.');
@@ -6902,18 +7119,30 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
     $('#set-vol').addEventListener('input', e => TE.Audio.setVolume(e.target.value / 100));
     $('#set-vol').addEventListener('change', () => TE.Audio.play('coin'));
     $('#set-motion').addEventListener('change', e => TE.Audio.setReduceMotion(e.target.checked));
-    /* ---------- probabilidades de minijuegos (⚙ Ajustes) ---------- */
-    const MW_KEY = 'te-mini-cfg';
+    /* ---------- probabilidades y normas (⚙ Ajustes y panel de admin): se cambian en directo, también en mitad de la partida ---------- */
+    const MW_KEY = 'te-mini-cfg2';                    // nueva clave: todos los minijuegos parten con la misma probabilidad
     const MW_ICON = k => (Object.assign({ drawPair: '🎨' }, (TE.MiniUI && TE.MiniUI.ICON) || {}))[k] || '🎲';
     const MW_NAME = k => (TE.MiniUI && TE.MiniUI.NAME && TE.MiniUI.NAME[k]) || ({ drawPair: 'Dibujo en pareja' })[k] || k;
+    const CL_NAME = { choice: ['❓', 'Preguntas tipo test'], open: ['✍️', 'Preguntas abiertas'], riddle: ['🧩', 'Acertijos'], speed: ['⚡', 'Preguntas de rapidez'], draw: ['🎨', 'Dibujo'], mime: ['🎭', 'Mímica'] };
     TE.miniLabel = k => '<span class="ico e8">' + MW_ICON(k) + '</span> ' + esc(MW_NAME(k));
     const mwDef = () => { const m = (D.SETTINGS && D.SETTINGS.mini) || {}; return { weights: Object.assign({}, m.weights || {}), chance: m.chance != null ? m.chance : 0.6 }; };
     const mwCur = () => { const v = transport.getView('dev'); return (v && v.miniCfg) || mwDef(); };
     const mwKeys = c => Object.keys(c.weights).filter(k => k !== 'pick');
     function mwLoad() { try { return JSON.parse(localStorage.getItem(MW_KEY) || 'null'); } catch (e) { return null; } }
     function mwStore() { try { localStorage.setItem(MW_KEY, JSON.stringify(mwCur())); } catch (e) { /* nada */ } }
+    TE.mwStore = mwStore;
     { const sv = mwLoad(); if (sv) setTimeout(() => transport.dispatch('host', Object.assign({ type: 'setMiniCfg' }, sv)), 0); }   // lo guardado en esta tele
     const LVL = w => (w <= 0 ? 'Nunca' : w < 7 ? 'Poco' : w < 16 ? 'Normal' : w < 26 ? 'Mucho' : 'Muchísimo');
+    TE.miniCfgSet = patch => { const r = transport.dispatch('host', Object.assign({ type: 'setMiniCfg' }, patch)); mwStore(); if ($('#mw-pop') && !$('#mw-pop').hidden) mwRender(); return r; };
+    TE.miniPreset = p => {                              // atajos: sin preguntas, solo minijuegos, todos igual…
+      const c = mwCur(), W = {}, C = {};
+      if (p === 'equal') mwKeys(c).forEach(k => { W[k] = 10; });
+      if (p === 'noq') ['choice', 'open', 'riddle', 'speed'].forEach(k => { C[k] = 0; });
+      if (p === 'onlymini') Object.keys(CL_NAME).forEach(k => { C[k] = 0; });
+      if (p === 'nomini') return TE.miniCfgSet({ chance: 0 });
+      if (p === 'reset') return TE.miniCfgSet({ weights: Object.assign({}, mwDef().weights), chance: mwDef().chance, classic: { choice: 12, open: 6, riddle: 7, speed: 7, draw: 12, mime: 14 } });
+      return TE.miniCfgSet({ weights: W, classic: C });
+    };
     function mwOpen() {
       $('#settings-pop').hidden = true;
       let el = $('#mw-pop');
@@ -6926,33 +7155,38 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       el.hidden = false; mwRender();
     }
     TE.openMiniProb = mwOpen;
+    const row15 = (ic, name, w, attr, max) => '<label class="mw-row"><span class="mw-ic"><span class="ico e8">' + ic + '</span></span><span class="mw-n"><b>' + esc(name) + '</b><small class="mw-lv"></small></span>' +
+      '<input type="range" min="0" max="' + max + '" value="' + w + '" ' + attr + '><em class="mw-p"></em></label>';
     function mwRender() {
-      const el = $('#mw-pop'), c = mwCur(), ch = Math.round(c.chance * 100);
+      const el = $('#mw-pop'), c = mwCur(), ch = Math.round(c.chance * 100), cl = c.classic || {};
       el.innerHTML = '<div class="mw-card">' +
-        '<div class="mw-head"><div><h2>🎲 Probabilidades de minijuegos</h2><p>Elegid qué minijuegos salen más, menos o nunca. Se guarda en esta tele.</p></div><button type="button" class="mw-x" data-mw="close" aria-label="Cerrar">✕</button></div>' +
+        '<div class="mw-head"><div><h2>🎲 Probabilidades y normas</h2><p>Se aplica al momento, también en mitad de la partida. Lo que pongas en «Nunca» no vuelve a salir.</p></div><button type="button" class="mw-x" data-mw="close" aria-label="Cerrar">✕</button></div>' +
+        '<div class="mw-quick"><button type="button" data-mw="equal">⚖️ Minijuegos todos igual</button><button type="button" data-mw="noq">🚫 Sin preguntas</button><button type="button" data-mw="onlymini">🎮 Solo minijuegos</button><button type="button" data-mw="nomini">📝 Sin minijuegos</button></div>' +
         '<div class="mw-chance"><div><b>¿Cuántos minijuegos salen?</b><small>De cada 10 casillas de reto, cuántas son minijuego (el resto: preguntas, dibujo, mímica…)</small></div>' +
           '<input type="range" min="0" max="100" step="10" value="' + ch + '" data-mwc="1"><strong class="mw-chv">' + Math.round(ch / 10) + ' de 10</strong></div>' +
-        '<div class="mw-grid">' + mwKeys(c).map(k => { const w = c.weights[k] || 0;
-          return '<label class="mw-row"><span class="mw-ic"><span class="ico e8">' + MW_ICON(k) + '</span></span><span class="mw-n"><b>' + esc(MW_NAME(k)) + '</b><small class="mw-lv"></small></span>' +
-            '<input type="range" min="0" max="40" value="' + w + '" data-mwk="' + k + '"><em class="mw-p"></em></label>'; }).join('') + '</div>' +
-        '<div class="mw-foot"><button type="button" data-mw="none">Quitar todos</button><button type="button" data-mw="equal">Todos igual</button><button type="button" data-mw="reset">Como venía</button><button type="button" class="go" data-mw="close">¡Listo!</button></div></div>';
+        '<h3 class="mw-sub">Retos clásicos</h3><div class="mw-grid cl">' + Object.keys(CL_NAME).map(k => row15(CL_NAME[k][0], CL_NAME[k][1], cl[k] || 0, 'data-mwcl="' + k + '"', 40)).join('') + '</div>' +
+        '<h3 class="mw-sub">Minijuegos</h3><div class="mw-grid mi">' + mwKeys(c).map(k => row15(MW_ICON(k), MW_NAME(k), c.weights[k] || 0, 'data-mwk="' + k + '"', 40)).join('') + '</div>' +
+        '<div class="mw-foot"><button type="button" data-mw="none">Quitar todos los minijuegos</button><button type="button" data-mw="reset">Como venía</button><button type="button" class="go" data-mw="close">¡Listo!</button></div></div>';
       mwPaint();
     }
     function mwPaint() {
       const el = $('#mw-pop'); if (!el) return;
-      const rs = [...el.querySelectorAll('[data-mwk]')], sum = rs.reduce((a, r) => a + Number(r.value), 0);
-      rs.forEach(r => {
-        const w = Number(r.value), row = r.closest('.mw-row');
-        row.classList.toggle('off', !w);
-        row.querySelector('.mw-p').textContent = w ? Math.max(1, Math.round(w / (sum || 1) * 100)) + ' %' : '—';
-        row.querySelector('.mw-lv').textContent = LVL(w);
-        r.style.setProperty('--f', (w / 40 * 100).toFixed(0) + '%');
+      ['.mw-grid.cl', '.mw-grid.mi'].forEach(g => {
+        const rs = [...el.querySelectorAll(g + ' input[type=range]')], sum = rs.reduce((a, r) => a + Number(r.value), 0);
+        rs.forEach(r => {
+          const w = Number(r.value), row = r.closest('.mw-row');
+          row.classList.toggle('off', !w);
+          row.querySelector('.mw-p').textContent = w ? Math.max(1, Math.round(w / (sum || 1) * 100)) + ' %' : 'Nunca';
+          row.querySelector('.mw-lv').textContent = LVL(w);
+          r.style.setProperty('--f', (w / 40 * 100).toFixed(0) + '%');
+        });
       });
       const c = el.querySelector('[data-mwc]'); if (c) { el.querySelector('.mw-chv').textContent = Math.round(c.value / 10) + ' de 10'; c.style.setProperty('--f', c.value + '%'); }
     }
     function mwInput(e) {
       const t = e.target;
       if (t.dataset.mwk) act('setMiniCfg', { weights: { [t.dataset.mwk]: Number(t.value) } });
+      else if (t.dataset.mwcl) act('setMiniCfg', { classic: { [t.dataset.mwcl]: Number(t.value) } });
       else if (t.dataset.mwc) act('setMiniCfg', { chance: Number(t.value) / 100 });
       mwPaint();
     }
@@ -6960,11 +7194,9 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       const b = e.target.closest('[data-mw]'); if (!b) { if (e.target.id === 'mw-pop') $('#mw-pop').hidden = true; return; }
       const a = b.dataset.mw, c = mwCur(), W = {};
       if (a === 'close') { $('#mw-pop').hidden = true; return; }
-      if (a === 'equal') mwKeys(c).forEach(k => { W[k] = 12; });
-      if (a === 'none') mwKeys(c).forEach(k => { W[k] = 0; });
-      if (a === 'reset') { const d = mwDef(); act('setMiniCfg', d); }
-      else act('setMiniCfg', { weights: W });
       if (TE.Audio) TE.Audio.play('click');
+      if (a === 'none') { mwKeys(c).forEach(k => { W[k] = 0; }); act('setMiniCfg', { weights: W }); }
+      else TE.miniPreset(a);
       mwStore(); mwRender();
     }
     $('#set-mw').addEventListener('click', mwOpen);
@@ -6985,6 +7217,9 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
         clock: { t: 'Cronómetro a ciegas', what: 'clavar el cronómetro a ciegas', m: 'aim', fmt: ms => 'a ' + s2(Math.abs(ms)) + ' del objetivo', unit: s2,
           get: pd => rowsOf(pd, r => (r.ms != null && pd.target ? r.ms - pd.target : null)) },
         stopw: { t: 'Cronómetro de parada', what: 'parar el cronómetro más exacto', m: 'aim', fmt: d => 'a ' + f2(Math.abs(d)) + ' del objetivo', unit: f2, get: pd => rowsOf(pd, r => r.sd) },
+        pairs: { t: 'Memoria de parejas', what: 'encontrar todas las parejas', m: 'time', fmt: s1, get: finOf },
+        snail: { t: 'Carrera de caracoles', what: 'la carrera de caracoles más rápida', m: 'time', fmt: s1, get: finOf },
+        fish: { t: 'Pesca', what: 'la pesca más grande', m: 'more', fmt: n => n + ' kg', get: pd => Object.assign({}, pd.kg || {}) },
         shake: { t: 'Agita el móvil', what: 'llegar a la meta agitando', m: 'time', fmt: s1, get: finOf },
         tower: { t: 'Torre de cubos', what: 'la torre más alta', m: 'more', fmt: n => n + ' bloques', get: pd => { const o = {}; Object.keys(pd.tw || {}).forEach(id => { o[id] = pd.tw[id].n; }); return o; } },
         simon: { t: 'Simón de colores', what: 'más rondas de Simón (en equipo)', m: 'more', team: true, fmt: n => n + (n === 1 ? ' ronda' : ' rondas'), get: pd => (pd.cleared ? { team: pd.cleared } : {}) }
@@ -7859,6 +8094,7 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       const sec = (ic, t, inner, open) => '<details class="dv-sec"' + (open === false ? '' : ' open') + '><summary><span class="dv-ic"><span class="ico e8">' + ic + '</span></span>' + t + '</summary><div class="dv-in">' + inner + '</div></details>';
       const free = !!(TE.cam && TE.cam.isFree()), chip = !!(TE.roomChip && TE.roomChip());
       const kinds = Object.keys(((v.miniCfg || {}).weights) || {}).filter(k => k !== 'pick');
+      const MC = v.miniCfg || {}, R15 = MC.rules || {};
       const lab = k => (TE.miniLabel ? TE.miniLabel(k) : esc(k));
       panel.body.innerHTML =
         '<div class="dv-top"><div class="dv-status" id="dv-status"></div><div class="dv-msg"></div></div>' +
@@ -7874,7 +8110,14 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
           '<div class="dv-row"><button data-d="freecam" class="tg' + (free ? ' on' : '') + '"><i></i>🎥 Cámara panorámica</button></div>' +
           '<p class="muted">Cámara libre: WASD o flechas, arrastrar con el ratón y rueda para el zoom. Esc para salir.</p>' +
           '<div class="dv-row"><button data-d="chip" class="tg' + (chip ? ' on' : '') + '"><i></i>📱 Ver móviles conectados en partida</button></div>' +
-          '<div class="dv-row"><button data-d="mw">🎲 Probabilidades de minijuegos</button></div>') +
+          '') +
+        sec('📜', 'Normas en directo',
+          '<p class="muted">Se aplican al momento, también con la partida empezada.</p>' +
+          '<div class="dv-row wrap">' + [['duels', '⚔️ Duelos'], ['group', '👥 Reto de grupo'], ['picker', '🎯 El último elige minijuego'], ['final', '🔥 Recta final (x2)'], ['intro', '🎬 Presentación de minijuegos']]
+            .map(r => '<button data-d="rule" data-r="' + r[0] + '" class="tg' + (R15[r[0]] !== false ? ' on' : '') + '"><i></i>' + r[1] + '</button>').join('') + '</div>' +
+          '<div class="dv-row">' + sel('reward', [1, 2, 3, 4, 5].map(n => [n, 'Premio minijuego: +' + n]), String(MC.reward || 2)) + '<button data-d="reward">Aplicar premio</button></div>' +
+          '<div class="dv-row wrap"><button data-d="preset" data-p="equal">⚖️ Minijuegos igual</button><button data-d="preset" data-p="noq">🚫 Sin preguntas</button><button data-d="preset" data-p="onlymini">🎮 Solo minijuegos</button><button data-d="preset" data-p="nomini">📝 Sin minijuegos</button></div>' +
+          '<div class="dv-row"><button data-d="mw">🎲 Probabilidades una a una…</button></div>') +
         sec('📱', 'Móviles simulados',
           '<div class="dv-row wrap">' + (v.players.length ? v.players.map(p => '<button data-d="phone" data-id="' + p.id + '" style="--pc:' + p.color + '" class="pl' + (phones[p.id] && phones[p.id].win.isOpen() ? ' on' : '') + '">' + p.avatar + ' ' + esc(p.name) + '</button>').join('') : '<span class="muted">Crea una partida primero.</span>') + '</div>' +
           '<div class="dv-row"><button data-d="open3">Abrir 3</button><button data-d="arrange">Ordenar</button><button data-d="closeall">Cerrar todos</button></div>') +
@@ -7930,6 +8173,9 @@ button.mo-hole { cursor: pointer; touch-action: manipulation; -webkit-tap-highli
       else if (a === 'freecam') { if (TE.cam) TE.cam.toggleFree(); }
       else if (a === 'chip') { if (TE.setRoomChip) TE.setRoomChip(!TE.roomChip()); updatePanel(true); }
       else if (a === 'mw') { if (TE.openMiniProb) TE.openMiniProb(); }
+      else if (a === 'rule' && TE.miniCfgSet) { const v0 = transport.getView('dev'), R0 = ((v0 && v0.miniCfg) || {}).rules || {}, k = b.dataset.r; TE.miniCfgSet({ rules: { [k]: R0[k] === false } }); updatePanel(true); }
+      else if (a === 'reward' && TE.miniCfgSet) { const e = panel.body.querySelector('#dv-reward'); TE.miniCfgSet({ reward: Number(e && e.value) || 2 }); say('✔ Premio de los minijuegos: +' + ((e && e.value) || 2), true); updatePanel(true); }
+      else if (a === 'preset' && TE.miniPreset) { TE.miniPreset(b.dataset.p); say('✔ Normas cambiadas', true); updatePanel(true); }
     }
 
     function setEnabled(on) {
@@ -10901,9 +11147,9 @@ body.phase-ended #cam .tvc { width: 1440px !important; height: 980px !important;
   }
   // en estos minijuegos el móvil no se redibuja cada vez que otro avanza (así no se pierden toques)
   function phSeq9(pd) { const G = NGU[pd.kind]; return G && G.quiet ? [pd.phase, pd.round || 0, pd.mine ? 1 : 0, pd.startedAt].join('|') : pd.seq; }
-  (function loop9() {
-    try { const el = document.querySelector('.kn9[data-k]'); if (el) NGU.knit.paint(el); } catch (e) { /* nada */ }
-    requestAnimationFrame(loop9);
+  (function loop9() {                         // solo anima a 60 fps mientras se teje; si no, mira cada medio segundo (ahorra batería)
+    let el = null; try { el = document.querySelector('.kn9[data-k]'); if (el) NGU.knit.paint(el); } catch (e) { /* nada */ }
+    if (el) requestAnimationFrame(loop9); else setTimeout(loop9, 400);
   })();
 
   /* ================= v13: Farol, Globos, Subasta, Torre, Sopa de letras y Topos con martillo: móvil y tele ================= */
@@ -11186,9 +11432,9 @@ body.phase-ended #cam .tvc { width: 1440px !important; height: 980px !important;
     if (pd.kind === 'tower') { const k = LS[key(pid, pd)]; if (k) k.pd13 = pd; }
     if (NGU[pd.kind] && NGU[pd.kind].mount) try { NGU[pd.kind].mount(root, pid, pd, send); } catch (e) { console.error(e); }
   }
-  (function loop13(t) {
-    try { const el = document.querySelector('.tw13[data-k]'); if (el) NGU.tower.loop(el, t); } catch (e) { /* nada */ }
-    requestAnimationFrame(loop13);
+  (function loop13(t) {                       // solo a 60 fps mientras hay torre en pantalla
+    let el = null; try { el = document.querySelector('.tw13[data-k]'); if (el) NGU.tower.loop(el, t); } catch (e) { /* nada */ }
+    if (el) requestAnimationFrame(loop13); else setTimeout(() => requestAnimationFrame(loop13), 400);
   })(0);
 
   /* ================= v14: Penaltis, El precio justo, Encuentra al intruso, Agita el móvil, ¿Más o menos? — móvil y tele ================= */
@@ -11479,7 +11725,188 @@ body.phase-ended #cam .tvc { width: 1440px !important; height: 980px !important;
     const pd = v && v.pending; if (!pd || pd.type !== 'mini') return;
     try { Fx14.onView(v, 'ph', pid); } catch (e) { /* nada */ }
     const kk = pd.kind + '|' + pd.phase + '|' + (pd.round || 0) + '|' + (pd.k || 0), c = root.querySelector('.ph-card');   // animación al cambiar de pantalla
-    if (c && mount14.last !== kk) { mount14.last = kk; c.classList.add('in14'); }
+    if (c && mount14.last !== kk) { mount14.last = kk; c.classList.add('ph14-in'); }
+  }
+
+  /* ================= v15: Corta verduras con cuchillo — se desliza el dedo de arriba abajo por la línea marcada ================= */
+  HOW.chop = 'Pasa el dedo de arriba abajo por la línea, como un cuchillo, para cortar la verdura. ¡El primero en terminar gana!';
+  NGU.chop.phone = function (v, pd, pid, c) {
+    if (!c.inG) return c.watch;
+    if (pd.phase === 'ready') return ready9(pd, pd.veg, 'Cuando empiece, pasa el dedo de arriba abajo por la línea marcada, como si fuera un cuchillo. Cada corte, la línea cambia de sitio.');
+    const kk = key(pid, pd), k = LS[kk] || (LS[kk] = { n: 0 });
+    if (pd.mine || k.done != null) return center(pd, X('🔪'), '¡Cortada en ' + segT(pd.mine ? pd.mine.at : k.done) + '!', 'Mira en la tele cómo van los demás.', c.tm);
+    if (k.gx == null) k.gx = 60;
+    return card(pd, c.tm + '<div class="ch15-board" data-k="' + esc(kk) + '"><div class="ch9-3d"><div class="ch9-veg" style="--s:' + (1 - k.n / pd.goal9 * .7).toFixed(2) + '">' + X(pd.veg) + '</div></div>' +
+      '<i class="ch15-guide nw" style="left:' + k.gx.toFixed(1) + '%"><b>⬇</b></i><span class="ch15-knife">🔪</span><b class="ch15-msg"></b></div>' +
+      '<div class="tp9-prog"><div class="tp9-fill" style="width:' + (k.n / pd.goal9 * 100).toFixed(0) + '%"></div></div><p class="mg-how ch9-n">' + k.n + ' / ' + pd.goal9 + '</p>' +
+      '<p class="mg-how ch15-tip">🔪 Desliza de arriba abajo por la línea amarilla</p>');
+  };
+  const CUTW15 = ['¡Zas!', '¡Chas!', '¡Fino!', '¡Toma!', '¡Qué arte!'];
+  function mount15(root, pid, v, send) {
+    const pd = v && v.pending; if (!pd || pd.type !== 'mini' || pd.kind !== 'chop' || pd.phase !== 'play') return;
+    const bd = root.querySelector('.ch15-board'); if (!bd || bd._m15) return; bd._m15 = 1;
+    const k = LS[key(pid, pd)]; if (!k) return;
+    const guide = bd.querySelector('.ch15-guide'), knife = bd.querySelector('.ch15-knife'), msg = bd.querySelector('.ch15-msg'), tol = pd.kidsC ? 13 : 9;
+    let st = null;
+    const pos = ev => { const r = bd.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * 100, y: (ev.clientY - r.top) / r.height * 100 }; };
+    const say = (t, cls) => { msg.textContent = t; msg.className = 'ch15-msg on ' + (cls || ''); clearTimeout(say.t); say.t = setTimeout(() => { msg.className = 'ch15-msg'; }, 700); };
+    const slash = x => { const s = document.createElement('i'); s.className = 'ch15-slash'; s.style.left = x + '%'; bd.appendChild(s); setTimeout(() => s.remove(), 450); };
+    const move = p => { knife.style.left = p.x + '%'; knife.style.top = p.y + '%'; };
+    bd.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); try { bd.setPointerCapture(ev.pointerId); } catch (e) { /* nada */ }
+      const p = pos(ev); st = { ymin: p.y, ymax: p.y }; knife.classList.add('on'); move(p);
+    }, { passive: false });
+    bd.addEventListener('pointermove', ev => {
+      if (!st || k.done != null || !live9(pd)) return;
+      const p = pos(ev); move(p);
+      st.ymin = Math.min(st.ymin, p.y); st.ymax = Math.max(st.ymax, p.y);
+      if (st.ymax - st.ymin < 40) return;
+      if (Math.abs(p.x - k.gx) < tol) {                 // ¡corte!
+        const n0 = k.n; NGU.chop.tap(null, pid, pd, send, root); if (k.n === n0) return;
+        slash(k.gx);
+        try { if (TE.Audio) TE.Audio.play('click'); } catch (e) { /* nada */ }
+        k.gx = 42 + Math.random() * 34; guide.style.left = k.gx.toFixed(1) + '%'; guide.classList.remove('nw'); void guide.offsetWidth; guide.classList.add('nw');
+        if (k.done != null) say('¡Terminado!', 'ok'); else if (Math.random() < 0.35) say(CUTW15[Math.floor(Math.random() * CUTW15.length)], 'ok');
+      } else { say('¡Por la línea!', 'bad'); vib([20, 30, 20]); }
+      st.ymin = st.ymax = p.y;                          // se puede «serrar» arriba y abajo sin levantar el dedo
+    });
+    const end = () => { st = null; knife.classList.remove('on'); };
+    bd.addEventListener('pointerup', end); bd.addEventListener('pointercancel', end);
+  }
+
+  /* ================= v16: Memoria de parejas, Carrera de caracoles y Pesca — móvil y tele ================= */
+  Object.assign(NAME, { pairs: 'Memoria de parejas', snail: 'Carrera de caracoles', fish: 'Pesca' });
+  Object.assign(ICON, { pairs: '🃏', snail: '🐌', fish: '🎣' });
+  Object.assign(HOW, {
+    pairs: 'Levanta las cartas de dos en dos y encuentra todas las parejas. El tablero es el mismo para todos: ¡el primero en terminar gana!',
+    snail: 'Toca IZQUIERDA y DERECHA alternando para que corra tu caracol. Si repites el mismo lado, ¡resbala!',
+    fish: 'Cuando el corcho se hunda, ¡TIRA! Si tiras antes de tiempo, el pez se asusta. Gana quien pesque más kilos.'
+  });
+  const now16 = () => (U.now ? U.now() : Date.now());
+
+  /* ---------- Memoria de parejas ---------- */
+  NGU.pairs = { quiet: true,
+    phone(v, pd, pid, c) {
+      if (!c.inG) return c.watch;
+      if (pd.phase === 'ready') return ready9(pd, '🃏', 'Fíjate bien: levanta dos cartas cada vez. Si son iguales, se quedan boca arriba.');
+      const kk = key(pid, pd), k = LS[kk] || (LS[kk] = { got: [], open: [], n: 0, lock: 0 });
+      if (pd.mine || k.done != null) return center(pd, X('🃏'), '¡Todas las parejas en ' + segT(pd.mine ? pd.mine.at : k.done) + '!', 'Mira en la tele cómo van los demás.', c.tm);
+      return card(pd, c.tm + '<p class="mg-how pa16-n">Parejas: <b>' + k.n + '</b> de ' + pd.np + '</p><div class="pa16-grid" style="--c:' + pd.cols + '">' +
+        pd.cards.map((e, i) => '<button type="button" class="pa16-c' + (k.got.includes(i) || k.open.includes(i) ? ' up' : '') + (k.got.includes(i) ? ' got' : '') + '" data-tap8="1" data-i="' + i + '"><i class="pa16-b">?</i><i class="pa16-f">' + X(e) + '</i></button>').join('') + '</div>');
+    },
+    tap(el, pid, pd, send, root) {
+      const k = LS[key(pid, pd)], i = Number(el.dataset.i), t = now16();
+      if (!k || k.done != null || pd.phase !== 'play' || !live9(pd) || t < k.lock || k.got.includes(i) || k.open.includes(i)) return;
+      k.open.push(i); el.classList.add('up'); vib(8);
+      if (k.open.length < 2) return;
+      const [a, b] = k.open, cs = root.querySelectorAll('.pa16-c');
+      if (pd.cards[a] === pd.cards[b]) {
+        k.got.push(a, b); k.open = []; k.n++; vib([15, 25, 15]);
+        [a, b].forEach(j => { if (cs[j]) { cs[j].classList.add('got'); cs[j].classList.remove('pop'); void cs[j].offsetWidth; cs[j].classList.add('pop'); } });
+        const n = root.querySelector('.pa16-n b'); if (n) n.textContent = k.n;
+        if (k.n >= pd.np) { clearTimeout(k.tt); k.done = Math.round(t - pd.startedAt); send('mini', { op: 'done', ms: k.done }); vib([40, 40, 80]); return; }
+        thr9(k, () => { if (k.done == null && live9(pd)) send('mini', { op: 'prog', n: k.n }); }, 300);
+      } else {
+        k.lock = t + 650;
+        setTimeout(() => { k.open = []; [a, b].forEach(j => { if (cs[j] && !k.got.includes(j)) cs[j].classList.remove('up'); }); }, 650);
+      }
+    },
+    tv(v, pd, top) {
+      if (pd.phase === 'ready') return wrapTV(top, '<div class="ng-big9">' + X('🃏') + '</div><h2 class="c-question">¡Preparados para la memoria…!</h2><p class="hint-line">' + HOW.pairs + '</p>');
+      return wrapTV(top, U.timerHTML(pd) + '<h2 class="c-question small">¿Quién encuentra antes todas las parejas? ' + X('🃏') + '</h2>' +
+        bars9(v, pd, id => (pd.prog[id] || 0) / pd.np, id => pd.fin[id] != null ? '✔ ' + segT(pd.fin[id]) : (pd.prog[id] || 0) + ' / ' + pd.np, id => pd.fin[id] != null) + '<p class="hint-line">' + HOW.pairs + '</p>');
+    }
+  };
+
+  /* ---------- Carrera de caracoles ---------- */
+  NGU.snail = { quiet: true,
+    phone(v, pd, pid, c) {
+      if (!c.inG) return c.watch;
+      if (pd.phase === 'ready') return ready9(pd, '🐌', 'Toca IZQUIERDA, DERECHA, IZQUIERDA, DERECHA… sin repetir lado o tu caracol resbalará.');
+      const kk = key(pid, pd), k = LS[kk] || (LS[kk] = { n: 0, last: -1, lock: 0 });
+      if (pd.mine || k.done != null) return center(pd, X('🏁'), '¡Meta en ' + segT(pd.mine ? pd.mine.at : k.done) + '!', 'Mira en la tele cómo van los demás.', c.tm);
+      return card(pd, c.tm + '<div class="sn16"><div class="sn16-track"><span class="sn16-me" style="left:' + (k.n / pd.goal16 * 88).toFixed(1) + '%">' + X('🐌') + '</span><i class="sn16-flag">🏁</i></div>' +
+        '<p class="mg-how sn16-st">' + k.n + ' / ' + pd.goal16 + '</p></div>' +
+        '<div class="sn16-btns"><button type="button" class="sn16-b l" data-tap8="1" data-s="0">⬅<b>IZQUIERDA</b></button><button type="button" class="sn16-b r" data-tap8="1" data-s="1">➡<b>DERECHA</b></button></div>');
+    },
+    tap(el, pid, pd, send, root) {
+      const k = LS[key(pid, pd)], s = Number(el.dataset.s), t = now16();
+      if (!k || k.done != null || pd.phase !== 'play' || !live9(pd)) return;
+      el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+      const st = root.querySelector('.sn16-st'), me = root.querySelector('.sn16-me');
+      if (t < k.lock) return;
+      if (s === k.last) {                                  // ¡resbala!
+        k.lock = t + 700; k.last = -1; vib([60, 30, 60]); send('mini', { op: 'slip' });
+        if (me) { me.classList.remove('slip'); void me.offsetWidth; me.classList.add('slip'); }
+        if (st) st.textContent = '¡Resbalón! Alterna los lados';
+        return;
+      }
+      k.last = s; k.n++; vib(6);
+      if (me) me.style.left = (k.n / pd.goal16 * 88).toFixed(1) + '%';
+      if (st) st.textContent = k.n + ' / ' + pd.goal16;
+      if (k.n >= pd.goal16) { clearTimeout(k.tt); k.done = Math.round(t - pd.startedAt); send('mini', { op: 'done', ms: k.done }); vib([40, 40, 80]); return; }
+      thr9(k, () => { if (k.done == null && live9(pd)) send('mini', { op: 'prog', n: k.n }); }, 300);
+    },
+    lanes(v, pd) {
+      const t = now16();
+      return '<div class="sh14-track sn16-tv">' + pd.ids.map(id => {
+        const p = pl(v, id), f = pd.fin[id] != null ? 1 : Math.min(1, (pd.prog[id] || 0) / pd.goal16), sl = (pd.slip[id] || 0) > t;
+        return '<div class="sh14-lane' + (pd.fin[id] != null ? ' done' : '') + '" style="--pc:' + p.color + '"><span class="sh14-nm">' + esc(p.name) + '</span><i class="sn16-slime" style="width:calc(' + (f * 100).toFixed(1) + '% - ' + (f * 3.4).toFixed(2) + 'em)"></i>' +
+          '<span class="sh14-run sn16-run' + (sl ? ' slip' : '') + '" style="left:calc(' + (f * 100).toFixed(1) + '% - ' + (f * 3.4).toFixed(2) + 'em)">' + (p.avatar || '') + '<em class="sn16-shell">' + X('🐌') + '</em>' + (sl ? '<b class="sn16-oops">' + X('💦') + '</b>' : '') + '</span>' +
+          (pd.fin[id] != null ? '<em>' + segT(pd.fin[id]) + '</em>' : '') + '</div>';
+      }).join('') + '<i class="sh14-flag">🏁</i></div>';
+    },
+    tv(v, pd, top) {
+      if (pd.phase === 'ready') return wrapTV(top, '<div class="ng-big9">' + X('🐌') + '</div><h2 class="c-question">¡Preparados en la salida…!</h2>' + NGU.snail.lanes(v, pd));
+      return wrapTV(top, U.timerHTML(pd) + '<h2 class="c-question small">¡Izquierda, derecha, izquierda, derecha…!</h2>' + NGU.snail.lanes(v, pd) + '<p class="hint-line">' + HOW.snail + '</p>');
+    }
+  };
+
+  /* ---------- Pesca ---------- */
+  const FISH16U = [['🐟', 1], ['🐟', 1], ['🐠', 2], ['🐠', 2], ['🐡', 3], ['🦑', 4], ['🦈', 6], ['👢', 0]];
+  const biteAt16 = (pd, el) => pd.bites.findIndex(b => el >= b.t && el <= b.t + b.w);
+  NGU.fish = { quiet: true,
+    phone(v, pd, pid, c) {
+      if (!c.inG) return c.watch;
+      if (pd.phase === 'ready') return ready9(pd, '🎣', 'Mira el corcho: cuando se hunda y vibre el móvil, ¡TIRA! Si tiras antes, el pez se escapa.');
+      const kk = key(pid, pd), k = LS[kk] || (LS[kk] = { got: [], kg: 0, lock: 0 });
+      return card(pd, c.tm + '<div class="fi16" data-k="' + esc(kk) + '"><div class="fi16-pond"><i class="fi16-line"></i><span class="fi16-bob"></span><b class="fi16-pop"></b><b class="fi16-msg"></b></div>' +
+        '<p class="mg-how fi16-n">Llevas <b>' + k.kg + '</b> kg · ' + (k.got.map(i => FISH16U[pd.bites[i].f][0]).join('') || 'nada todavía') + '</p></div>' +
+        '<button type="button" class="tp9-btn fi16-btn" data-tap8="1">' + X('🎣') + '<b>¡TIRA!</b></button>');
+    },
+    tap(el, pid, pd, send, root) {
+      const k = LS[key(pid, pd)], t = now16(); if (!k || pd.phase !== 'play' || !live9(pd)) return;
+      const msg = root.querySelector('.fi16-msg'), pop = root.querySelector('.fi16-pop'), say = (txt, cls) => { if (!msg) return; msg.textContent = txt; msg.className = 'fi16-msg on ' + (cls || ''); clearTimeout(k.mt); k.mt = setTimeout(() => { msg.className = 'fi16-msg'; }, 900); };
+      if (t < k.lock) { say('¡Espera!', 'bad'); return; }
+      const i = biteAt16(pd, t - pd.startedAt);
+      if (i < 0 || k.got.includes(i)) { k.lock = t + 900; vib([40, 30, 40]); say('¡Muy pronto! Se asustó', 'bad'); return; }
+      const F = FISH16U[pd.bites[i].f]; k.got.push(i); k.kg += F[1]; vib([20, 30, 60]);
+      send('mini', { op: 'pull', i });
+      if (pop) { pop.innerHTML = X(F[0]) + '<small>' + (F[1] ? '+' + F[1] + ' kg' : '¡Una bota!') + '</small>'; pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on'); }
+      const n = root.querySelector('.fi16-n'); if (n) n.innerHTML = 'Llevas <b>' + k.kg + '</b> kg · ' + k.got.map(j => FISH16U[pd.bites[j].f][0]).join('');
+    },
+    paint(el) {                                           // el corcho: flota y se hunde cuando pica
+      const k = LS[el.dataset.k], pd = k && k.pd16; if (!pd) return;
+      const e = now16() - pd.startedAt, i = pd.phase === 'play' ? biteAt16(pd, e) : -1, bite = i >= 0 && !k.got.includes(i);
+      el.classList.toggle('bite', bite);
+      if (bite && k.vb !== i) { k.vb = i; vib(120); }
+    },
+    tv(v, pd, top) {
+      const el = Math.max(0, now16() - pd.startedAt), kg = id => pd.kg[id] || 0;
+      const sinks = pd.phase === 'play' ? pd.bites.map(b => '<i class="fi16-splash" style="animation-delay:' + Math.round(b.t - el) + 'ms;animation-duration:' + b.w + 'ms"></i>').join('') : '';
+      const rows = '<div class="fi16-tv">' + pd.ids.slice().sort((a, b) => kg(b) - kg(a)).map(id => { const p = pl(v, id);
+        return '<div class="fi16-row" style="--pc:' + p.color + '"><span class="ng-av">' + (p.avatar || '') + '</span><b>' + esc(p.name) + '</b><span class="fi16-got">' + ((pd.catch[id] || []).map(i => X(FISH16U[pd.bites[i].f][0])).join('') || '') + '</span><em>' + kg(id) + ' kg</em></div>'; }).join('') + '</div>';
+      if (pd.phase === 'ready') return wrapTV(top, '<div class="ng-big9">' + X('🎣') + '</div><h2 class="c-question">¡Echad las cañas…!</h2><p class="hint-line">' + HOW.fish + '</p>');
+      return wrapTV(top, U.timerHTML(pd) + '<div class="fi16-lake"><span class="fi16-bob big"></span>' + sinks + '</div>' + rows);
+    }
+  };
+  (function loop16() {                               // corcho del móvil: 60 fps solo mientras se pesca
+    let el = null; try { el = document.querySelector('.fi16[data-k]'); if (el) NGU.fish.paint(el); } catch (e) { /* nada */ }
+    if (el) requestAnimationFrame(loop16); else setTimeout(loop16, 400);
+  })();
+  function mount16(root, pid, v, send) {
+    const pd = v && v.pending; if (!pd || pd.type !== 'mini' || pd.kind !== 'fish') return;
+    const k = LS[key(pid, pd)]; if (k) k.pd16 = pd;
   }
 
   /* ---------- MÓVIL ---------- */
@@ -11639,7 +12066,7 @@ body.phase-ended #cam .tvc { width: 1440px !important; height: 980px !important;
     }
     return '<div class="c-mini">' + top + '</div>';
   }
-  TE.MiniUI = { phone, tv, click, submit, localSig, NAME, ICON, mount: (r9, p9, v9, s9) => { mount9(r9, p9, v9, s9); mount13(r9, p9, v9, s9); mount14(r9, p9, v9, s9); }, phSeq: phSeq9, _ls: LS };
+  TE.MiniUI = { phone, tv, click, submit, localSig, NAME, ICON, mount: (r9, p9, v9, s9) => { [mount9, mount13, mount14, mount15, mount16].forEach(f => { try { f(r9, p9, v9, s9); } catch (e) { console.error(e); } }); }, phSeq: phSeq9, _ls: LS };
 })();
 </script>
 
@@ -12819,6 +13246,16 @@ return { SYSTEM, TASKS, extractJson, str, num, list, TONES };
             once('sd:' + key, T, () => act(b.id, { type: 'mini', op: 'done', ms: Math.round(T) })); }
           if (pd.kind === 'hilo' && pd.phase === 'play' && !R[b.id] && (pd.alive || []).includes(b.id)) once('hl:' + key, 1500 + r() * 4500, () => {
             const ch = pd.secret.ch, up = ch[pd.round][1] > ch[pd.round - 1][1]; act(b.id, { type: 'mini', op: 'pick', up: r() < 0.68 ? up : !up }); });
+          /* --- minijuegos v16 --- */
+          if (pd.kind === 'pairs' && pd.phase === 'play' && (pd.fin || {})[b.id] == null) { const T = keep8('pa:' + key, () => 14000 + r() * 24000);
+            [0.25, 0.5, 0.75].forEach((f, j) => once('pa' + j + ':' + key, T * f, () => act(b.id, { type: 'mini', op: 'prog', n: Math.floor(pd.np * f) })));
+            once('pd:' + key, T, () => act(b.id, { type: 'mini', op: 'done', ms: Math.round(T) })); }
+          if (pd.kind === 'snail' && pd.phase === 'play' && (pd.fin || {})[b.id] == null) { const T = keep8('sn:' + key, () => 7500 + r() * 9000);
+            [0.3, 0.6, 0.85].forEach((f, j) => once('sn' + j + ':' + key, T * f, () => act(b.id, { type: 'mini', op: 'prog', n: Math.floor(pd.goal16 * f) })));
+            if (r() < 0.02) once('ss:' + key, T * 0.45, () => act(b.id, { type: 'mini', op: 'slip' }));
+            once('sd:' + key, T, () => act(b.id, { type: 'mini', op: 'done', ms: Math.round(T) })); }
+          if (pd.kind === 'fish' && pd.phase === 'play') (pd.bites || []).forEach((bt, i) => { const rt = keep8('fr' + i + ':' + key, () => 250 + r() * 900);
+            if (rt < bt.w) once('fi' + i + ':' + key, bt.t + rt, () => act(b.id, { type: 'mini', op: 'pull', i })); });
           /* --- minijuegos v9 --- */
           if (pd.kind === 'chop' && pd.phase === 'play' && (pd.fin || {})[b.id] == null) { const T = keep8('ch:' + key, () => 5500 + r() * 9000);
             [0.33, 0.66].forEach((f, j) => once('cp' + j + ':' + key, T * f, () => act(b.id, { type: 'mini', op: 'prog', n: Math.floor(pd.goal9 * f) })));
@@ -14153,6 +14590,7 @@ function autoQ(dt){return;qAcc+=dt;qN++;if(qN<50)return;const avg=qAcc/qN;qAcc=0
   if(avg>1/38&&GQ>.5){GQ=Math.max(.5,GQ-.12);qGood=0;}else if(avg<1/56&&GQ<1){if(++qGood>=4){GQ=Math.min(1,GQ+.08);qGood=0;}}else qGood=0;}
 let lobbySkip=false;
 function frame(){if(!alive)return;requestAnimationFrame(frame);if(document.hidden)return;
+  if(window.TE&&TE.islaSlow16){TE._ss16=!TE._ss16;if(TE._ss16)return;}
   if(ST.phase==='lobby'){lobbySkip=!lobbySkip;if(lobbySkip)return;}       // en la sala de espera, a media velocidad
   if(!resize())return;
   const rawDt=clock.getDelta(),dt=Math.min(.12,rawDt)*SPEED;simT+=dt;const t=simT;if(ST.phase!=='lobby')autoQ(rawDt);
@@ -15406,9 +15844,9 @@ return {
     }
   }
   function frame(t) {
-    requestAnimationFrame(frame);
     const T = TH(), host = document.querySelector('.st3-host');
-    if (!host || !T || !ST.data) { if (ST.sc && ++ST.idle > 240) clearScene(); return; }
+    if (!host || !T || !ST.data) { if (ST.sc && ++ST.idle > 12) clearScene(); setTimeout(() => requestAnimationFrame(frame), 250); return; }   // sin escenario: mira 4 veces por segundo
+    requestAnimationFrame(frame);
     ST.idle = 0;
     const d = ST.data, r = renderer(T);
     if (ST.key !== d.key || !ST.sc) { buildStage(T, d); ST.key = d.key; }
@@ -15781,5 +16219,6 @@ return {
   TE.Stage9 = { chop, knit, tower, auct, pen, vegPhone, _st: ST };
 })();
 </script>
+<script id="isla-slow16">(function(){ setInterval(function(){ try { window.TE = window.TE || {}; TE.islaSlow16 = !!document.querySelector('.c-ng, .st3-host'); } catch (e) {} }, 300); })();</script>
 </body>
 </html>
